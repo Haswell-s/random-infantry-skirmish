@@ -20,10 +20,7 @@ if (RSTF_SHOW_CONFIG != -1) then {
 // Marks start of mission
 "RSTF_STARTED" addPublicVariableEventHandler {
 	if (_this select 1) then {
-		0 spawn RSTF_fnc_onStarted;
-
-		// Initialize game mode info
-		0 spawn RSTF_fnc_initializeMode;
+		["started"] call RSTF_fnc_clientInit;
 	};
 };
 
@@ -38,9 +35,11 @@ if (RSTF_SHOW_CONFIG != -1) then {
 
 // List of possible battles
 "RSTF_POINTS" addPublicVariableEventHandler {
+	if (isServer) exitWith {};
 	0 spawn {
-		closeDialog 0;
-		0 spawn RSTF_fnc_showBattleSelection;
+		private _waiting = findDisplay getNumber(missionConfigFile >> "RSTF_RscDialogWaiting" >> "idd");
+		if (!isNull _waiting) then { _waiting closeDisplay 0; };
+		call RSTF_fnc_showBattleSelection;
 	};
 };
 

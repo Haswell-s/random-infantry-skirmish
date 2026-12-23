@@ -16,13 +16,14 @@ player allowDamage false;
 
 // Server makes all slots invincible and invisible
 if (!isMultiplayer || isServer) then {
+	private _slots = if (isMultiplayer) then { playableUnits + allPlayers } else { allUnits };
 	{
 		_x disableAI "ALL";
 		_x allowDamage false;
 		_x enableSimulationGlobal false;
 		_x setPos [-1000, -1000, 1000];
 		_x hideObjectGlobal true;
-	} foreach allUnits;
+	} foreach (_slots arrayIntersect _slots);
 };
 
 // Start UI when loading from save

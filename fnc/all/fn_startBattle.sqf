@@ -122,27 +122,6 @@ waitUntil { sleep 0.1; !RSTF_INTRO_PLAYING; };
 // Start game loop
 0 spawn RSTF_fnc_loop;
 
-"Starting player spawn..." call RSTF_fnc_dbg;
-
-// Wait a second
-sleep 2;
-
-if (isMultiplayer) then {
-	"Spawning remote players..." call RSTF_fnc_dbg;
-
-	// This is initial spawn for players other than server
-	0 spawn {
-		private _playersToAssign = (call BIS_fnc_listPlayers) select { _x != player };
-
-		waitUntil { sleep 1; count(RSTF_GROUPS#SIDE_FRIENDLY) > 0 && count(RSTF_GROUPS#SIDE_ENEMY) > 0 };
-
-		{
-			private _playerSide = [side(_x)] call RSTF_fnc_sideIndex;
-			_playerSide remoteExec ["RSTF_fnc_spawnPlayer", owner(_x)];
-		} foreach _playersToAssign;
-	};
-};
-
 /*
 // TEST OF: RSTF_fnc_getObjectiveDistance
 private _line = createMarker ["LINE", RSTF_POINT];

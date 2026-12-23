@@ -1,4 +1,5 @@
 call RSTF_fnc_serverEvents;
+RSTF_SERVER_READY = true;
 
 private _skipConfig = RSTF_SKIP_CONFIG || ((["skipConfig", 0] call BIS_fnc_getParamValue) == 1);
 

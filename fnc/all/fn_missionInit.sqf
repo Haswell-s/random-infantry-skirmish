@@ -1,3 +1,7 @@
+if (!isServer && !hasInterface) exitWith {};
+if (missionNamespace getVariable ["RSTF_MISSION_INITIALIZING", false]) exitWith {};
+RSTF_MISSION_INITIALIZING = true;
+
 // Clear module args if there're any
 _this = [];
 

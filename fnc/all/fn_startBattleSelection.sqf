@@ -3,9 +3,12 @@
 if (isServer && isMultiplayer) then {
 	["Starting map tick at server"] call RSTF_fnc_Log;
 
+	RSTF_VOTES_TIMEOUT = RSTF_MAP_VOTE_TIMEOUT;
+	publicVariable "RSTF_POINT_VOTES";
+	publicVariable "RSTF_POINTS";
+
 	// This manages voting on server
 	0 spawn {
-		RSTF_VOTES_TIMEOUT = RSTF_MAP_VOTE_TIMEOUT;
 		while { RSTF_VOTES_TIMEOUT >= 0 } do {
 			publicVariable "RSTF_VOTES_TIMEOUT";
 			if (!isDedicated) then { 0 call RSTF_fnc_updateVoteTimeout; };
@@ -58,8 +61,6 @@ if (isServer && isMultiplayer) then {
 		0 spawn RSTF_fnc_startBattle;
 	};
 
-	publicVariable "RSTF_POINT_VOTES";
-	publicVariable "RSTF_POINTS";
 };
 
 if (!isDedicated) then {

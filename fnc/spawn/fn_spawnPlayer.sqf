@@ -17,6 +17,7 @@ if (isNil("RSTF_DEATH_GROUP")) then {
 };
 
 switch(RSTF_SPAWN_TYPE) do {
+	case RSTF_SPAWN_PICKER;
 	case RSTF_SPAWN_CLOSEST: {
 		_closestDistance = 0;
 		{

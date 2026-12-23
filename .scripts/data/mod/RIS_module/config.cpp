@@ -41,7 +41,7 @@ class CfgVehicles
     // TODO: icon
     category = "RIS_modules";
     function = "RSTFM_fnc_missionInit";
-    isGlobal = 0;
+    isGlobal = 2;
     isTriggerActivated = 0;
     isDisposable = 0;
     is3DEN = 0;

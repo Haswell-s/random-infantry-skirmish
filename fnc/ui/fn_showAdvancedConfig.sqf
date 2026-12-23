@@ -19,7 +19,7 @@ _saveButton ctrlAddEventHandler ["ButtonClick", {
 	call RSTF_fnc_saveAdvancedOptions;
 	RSTF_ADVANCED_LASTOPTIONS = [];
 	call RSTF_fnc_profileSave;
-	call RSTF_fnc_syncServerOptions;
+	[] call RSTF_fnc_syncServerOptions;
 
 	if (!RSTF_ADVANCED_CONFIG_INGAME) then {
 		call RSTF_fnc_updateMainConfigScreen;

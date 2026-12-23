@@ -104,7 +104,7 @@ _ctrl ctrlAddEventHandler ["ButtonClick", {
 	};
 
 	// Broadcast settings	
-	call RSTF_fnc_syncServerOptions;
+	[] call RSTF_fnc_syncServerOptions;
 
 	// Save config to profile namespace
 	call RSTF_fnc_profileSave;
@@ -134,19 +134,22 @@ _ctrl ctrlAddEventHandler ["ButtonClick", {
 		[parseText("No suitable location found on this map."), "Configuration error"] spawn BIS_fnc_GUImessage;
 	};
 
-	// Dispatch selected locations
-	publicVariable "RSTF_POINTS";
-	publicVariable "RSTF_POINT_VOTES";
+	// Send the selection to the server if a remote admin configured the match.
+	if (!isServer) then {
+		publicVariableServer "RSTF_POINTS";
+		publicVariableServer "RSTF_POINT_VOTES";
+	};
 
 	// Close config dialog
 	([RSTF_MAIN_CONFIG_layout] call ZUI_fnc_display) closeDisplay 0;
 
-	// Start map selection if not dedicated
-	if (RSTF_MAP_VOTE) then {
-		0 spawn RSTF_fnc_startBattleSelection;
-	} else {
-		(RSTF_POINTS select 0) call RSTF_fnc_assignPoint;
-		0 spawn RSTF_fnc_startBattle;
+	if (isServer) then {
+		if (RSTF_MAP_VOTE) then {
+			0 spawn RSTF_fnc_startBattleSelection;
+		} else {
+			(RSTF_POINTS select 0) call RSTF_fnc_assignPoint;
+			0 spawn RSTF_fnc_startBattle;
+		};
 	};
 
 	// Show voting or start if voting is disabled

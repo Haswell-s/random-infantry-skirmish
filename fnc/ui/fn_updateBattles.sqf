@@ -1,3 +1,5 @@
+if (isNull (findDisplay getNumber(missionConfigFile >> "RSTF_RscDialogBattleSelection" >> "idd"))) exitWith {};
+
 private _ctrlBattles = ["RSTF_RscDialogBattleSelection", "battles"] call RSTF_fnc_getCtrl;
 private _current = lnbCurSelRow _ctrlBattles;
 

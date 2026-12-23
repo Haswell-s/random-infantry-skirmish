@@ -24,7 +24,7 @@ sleep _speed;
 
 // Safety check - somebody already took this unit in MP - lets select different unit
 if (isPlayer(_unit) && _unit != player) exitWith {
-	RSTF_DEATH_SIDE spawn RSTF_fnc_spawnPlayer;
+	RSTF_CURRENT_SIDE_INDEX spawn RSTF_fnc_spawnPlayer;
 };
 
 // Check if target unit is alive, it's possible it died before we got to it
@@ -130,7 +130,7 @@ if (alive(_unit)) then {
 } else {
 	// Simulate killed handler
 	if (isMultiplayer) then {
-		RSTF_DEATH_SIDE spawn RSTF_fnc_spawnPlayer;
+		RSTF_CURRENT_SIDE_INDEX spawn RSTF_fnc_spawnPlayer;
 	} else {
 		[_unit, objNull] call RSTF_fnc_playerKilled;
 	};

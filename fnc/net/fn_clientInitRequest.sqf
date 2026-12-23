@@ -1,41 +1,30 @@
-private _clientId = param [0];
+private _clientId = param [0, -1, [0]];
+if (!isServer || _clientId <= 2 || _clientId != remoteExecutedOwner) exitWith {};
 
-call RSTF_fnc_syncServerOptions;
-
-// Re-sync all variables
-publicVariable "RSTF_LOCATION";
-publicVariable "RSTF_SPAWNS";
-publicVariable "RSTF_DIRECTION";
-publicVariable "RSTF_DISTANCE";
-publicVariable "RSTF_POINT";
-publicVariable "RSTF_SCORE";
-publicVariable "RSTF_GROUPS";
-publicVariable "RSTF_BUYABLE_VEHICLES";
-publicVariable "RSTF_MODE_KOTH_ENABLED";
-publicVariable "RSTF_MODE_PUSH_ENABLED";
-publicVariable "RSTF_MODE_DEFEND_ENABLED";
-
-/*
-TODO: 
-publicVariable "RSTF_VOTES_TIMEOUT";
-publicVariable "RSTF_POINT_VOTES";
-publicVariable "RSTF_POINTS";
-*/
-
-publicVariable "RSTF_MONEY";
-publicVariable "RSTF_STARTED";
-
-// Resync weather
-//publicVariable "RSTF_WEATHER_OVERCAST";
-//publicVariable "RSTF_WEATHER_RAIN";
-//publicVariable "RSTF_WEATHER_WIND";
-//RSTF_WEATHER_SYNC = [ RSTF_WEATHER_OVERCAST, RSTF_WEATHER_RAIN, RSTF_WEATHER_WIND ];
-//publicVariable "RSTF_WEATHER_SYNC";
-
-private _status = "config";
-if (RSTF_STARTED) then {
-	_status = "started";
+waitUntil {
+	sleep 0.1;
+	missionNamespace getVariable ["RSTF_SERVER_READY", false]
 };
 
-[_status] remoteExec ["RSTF_fnc_clientInit", _clientId];
+[_clientId] call RSTF_fnc_syncServerOptions;
 
+// Send the snapshot only to the client that requested it.
+{
+	_clientId publicVariableClient _x;
+} foreach [
+	"RSTF_LOCATION",
+	"RSTF_SPAWNS",
+	"RSTF_DIRECTION",
+	"RSTF_DISTANCE",
+	"RSTF_POINT",
+	"RSTF_SCORE",
+	"RSTF_GROUPS",
+	"RSTF_BUYABLE_VEHICLES",
+	"RSTF_MODE_KOTH_ENABLED",
+	"RSTF_MODE_PUSH_ENABLED",
+	"RSTF_MODE_DEFEND_ENABLED",
+	"RSTF_MONEY"
+];
+
+private _status = if (RSTF_STARTED) then { "started" } else { "config" };
+[_status] remoteExec ["RSTF_fnc_clientInit", _clientId];
